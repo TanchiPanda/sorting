@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>归并排序 · Merge Sort</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>归并排序 <span class="en">Merge Sort</span></h1>
+    <a class="back" href="index.html">返回目录</a>
+  </div>
+  <p class="desc">先把数组从中间拆成两半分别排好，再把两个有序区间合并成一个有序区间。</p>
+  <div class="card">
+    <div class="bars" id="bars"></div>
+    <div class="panel">
+      <button class="primary" id="btnPlay">播放</button>
+      <button id="btnStep">单步</button>
+      <button id="btnReset">重置</button>
+      <button id="btnShuffle">随机一组</button>
+      <label class="speed">速度
+        <input type="range" id="speed" min="120" max="1000" step="40" value="320">
+      </label>
+    </div>
+    <div class="stats">
+      <span>比较：<b id="statCmp">0</b> 次</span>
+      <span>交换：<b id="statSwap">0</b> 次</span>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="legend">
+      <span><i style="background:var(--bar)"></i>待排序</span>
+      <span><i style="background:var(--cmp)"></i>正在比较</span>
+      <span><i style="background:var(--swap)"></i>发生交换</span>
+      <span><i style="background:var(--ok)"></i>已就位</span>
+    </div>
+  </div>
+</div>
+<script>
+var INTRO_TEXT="点击「播放」开始，观察左右两段怎样各自有序，再逐个挑出较小的数放回。";
+function record(a){
+  var f=[], n=a.length;
+  function merge(l,mid,r){
+    var tmp=a.slice(l,r+1);
+    var i=0, j=mid-l+1, k=l, len=tmp.length, leftEnd=mid-l+1;
+    while(i<leftEnd && j<len){
+      f.push({k:'cmp',i:l+i,j:l+j});
+      if(tmp[i]<=tmp[j]){ a[k]=tmp[i]; f.push({k:'place',i:k,v:tmp[i]}); i++; }
+      else { a[k]=tmp[j]; f.push({k:'place',i:k,v:tmp[j]}); j++; }
+      k++;
+    }
+    while(i<leftEnd){ a[k]=tmp[i]; f.push({k:'place',i:k,v:tmp[i]}); i++; k++; }
+    while(j<len){ a[k]=tmp[j]; f.push({k:'place',i:k,v:tmp[j]}); j++; k++; }
+  }
+  function sort(l,r){
+    if(l>=r) return;
+    var mid=(l+r)>>1;
+    sort(l,mid); sort(mid+1,r); merge(l,mid,r);
+  }
+  sort(0,n-1);
+  for(var x=0;x<n;x++) f.push({k:'mark',i:x});
+  return f;
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
