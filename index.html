@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>排序算法动画目录</title>
+<style>
+  :root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--blue:#4f7cff;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:32px 24px;}
+  .wrap{width:100%;max-width:900px;}
+  h1{font-size:26px;margin-bottom:6px;}
+  .desc{color:var(--sub);font-size:15px;margin-bottom:24px;line-height:1.7;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s;}
+  .card:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .name{font-size:18px;font-weight:700;margin-bottom:2px;}
+  .en{font-size:13px;color:var(--blue);margin-bottom:10px;}
+  .d{font-size:14px;color:var(--sub);line-height:1.7;}
+  .foot{margin-top:24px;font-size:13px;color:var(--sub);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>排序算法动画目录</h1>
+  <p class="desc">六个常见排序算法的交互式演示，点击卡片进入对应动画。页面为纯静态网页，离线双击也能打开。</p>
+  <div class="grid">
+  <a class="card" href="pop.html">
+    <div class="name">冒泡排序</div>
+    <div class="en">Bubble Sort</div>
+    <div class="d">每一轮从左到右比较相邻两个数，顺序不对就交换；较大的数会像气泡一样一步步浮到末尾。</div>
+  </a>
+  <a class="card" href="sel.html">
+    <div class="name">选择排序</div>
+    <div class="en">Selection Sort</div>
+    <div class="d">每一轮在未排序区间里选出最小的数，直接放到已排好区间的末尾。</div>
+  </a>
+  <a class="card" href="ins.html">
+    <div class="name">插入排序</div>
+    <div class="en">Insertion Sort</div>
+    <div class="d">从第二个数开始，逐个把它插到前面已经排好的区间里合适的位置。</div>
+  </a>
+  <a class="card" href="mer.html">
+    <div class="name">归并排序</div>
+    <div class="en">Merge Sort</div>
+    <div class="d">先把数组从中间拆成两半分别排好，再把两个有序区间合并成一个有序区间。</div>
+  </a>
+  <a class="card" href="qui.html">
+    <div class="name">快速排序</div>
+    <div class="en">Quick Sort</div>
+    <div class="d">选一个基准数，把比它小的放左边、比它大的放右边，再对左右两段重复同样的过程。</div>
+  </a>
+  <a class="card" href="hea.html">
+    <div class="name">堆排序</div>
+    <div class="en">Heap Sort</div>
+    <div class="d">先把数组建成大顶堆，再反复把堆顶最大值换到末尾，剩下的继续调整成堆。</div>
+  </a></div>
+  <div class="foot">颜色说明：蓝色待排序 · 橙色正在比较 · 红色发生交换 · 绿色已就位。</div>
+</div>
+</body>
+</html>
