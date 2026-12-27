@@ -9,11 +9,35 @@
   var btnReset=document.getElementById('btnReset');
   var btnShuffle=document.getElementById('btnShuffle');
   var speedEl=document.getElementById('speed');
+  var backEl=document.getElementById('btnBack');
+  var layoutEl=document.getElementById('layout');
+  var codeEl=document.getElementById('code');
+  var btnToggle=document.getElementById('btnToggle');
+
+  // FROM 参数：site-23058 表示从站内嵌入，隐藏“返回目录”按钮，避免被当成站外
+  var from=new URLSearchParams(location.search).get('FROM')||'';
+  if(backEl && from==='site-23058'){ backEl.style.display='none'; }
 
   var arr=[], steps=[], frame=0, timer=null, playing=false;
   var cmpCount=0, swapCount=0;
   var sorted=new Set();
   var activeCmp=[-1,-1], activeSwap=[-1,-1];
+  var curLine=-1;
+
+  function renderCode(){
+    codeEl.innerHTML='';
+    TEMPLATE.forEach(function(text,idx){
+      var row=document.createElement('div');
+      row.className='cl'+(idx===curLine?' on':'');
+      row.textContent=text;
+      codeEl.appendChild(row);
+    });
+  }
+  function setLine(n){
+    curLine=n;
+    var rows=codeEl.children;
+    for(var k=0;k<rows.length;k++){ rows[k].classList.toggle('on', k===curLine); }
+  }
 
   function randomArr(){
     return Array.from({length:N},function(){return 10+Math.floor(Math.random()*80);});
@@ -50,6 +74,7 @@
     if(frame>=steps.length){finish();return;}
     var st=steps[frame];
     activeCmp=[-1,-1]; activeSwap=[-1,-1];
+    if(st.line!=null) setLine(st.line);
     var msg='';
     if(st.k==='cmp'){
       cmpCount++; activeCmp=[st.i,st.j];
@@ -79,6 +104,7 @@
     steps=record(arr.slice());
     frame=0; cmpCount=0; swapCount=0;
     sorted=new Set(); activeCmp=[-1,-1]; activeSwap=[-1,-1];
+    curLine=-1; renderCode();
     render();
     elCmp.textContent='0'; elSwap.textContent='0';
     elStatus.textContent=INTRO_TEXT;
@@ -106,6 +132,10 @@
   btnReset.addEventListener('click',function(){ reset(arr); });
   btnShuffle.addEventListener('click',function(){ reset(); });
   speedEl.addEventListener('input',function(){ if(playing){stop();start();} });
+  btnToggle.addEventListener('click',function(){
+    layoutEl.classList.toggle('folded');
+    btnToggle.textContent=layoutEl.classList.contains('folded')?'展开':'折叠';
+  });
 
   reset();
 })();
